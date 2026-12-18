@@ -38,3 +38,18 @@ app.get('/user/:id/exists', async (req, res) => {
 app.listen(3000, () => {
   console.log('Server is running on port 3000');
 });
+
+/*
+
+Redis Data Structures:
+1. Strings: The simplest type of Redis value, which can hold any data, such as text or binary data. In this code, we use strings to store the entire user profile as a JSON string.
+2. Hashes: A collection of field-value pairs, where each field is a string and each value is also a string. In this code, we use hashes to store individual user profile fields.
+
+Redis Commands Used:
+1. SET: Sets the value of a key. In this code, we use it to store the entire user profile as a JSON string.
+2. GET: Gets the value of a key. In this code, we use it to retrieve the entire user profile as a JSON string.
+3. HSET: Sets the value of a field in a hash. In this code, we use it to store individual user profile fields.
+4. HGETALL: Gets all the fields and values in a hash. In this code, we use it to retrieve all the individual user profile fields.
+5. HEXISTS: Checks if a field exists in a hash. In this code, we use it to check if the "name" field exists in the user profile hash.
+6.HDEL: Deletes a field from a hash. In this code, we use it to delete individual user profile fields.  
+*/
