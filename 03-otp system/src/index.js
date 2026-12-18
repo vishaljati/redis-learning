@@ -1,6 +1,22 @@
 import express from "express";
 import Redis from "ioredis";
 
+/* 
+Production grade otp structure:
+{
+  "otp:<phone_number>": {
+    "otp": "<generated_otp>",
+    "attempts": 0,
+    "maxAttempts": 3,
+    "createdAt": "<timestamp>",
+    "lastAttemptAt": "<timestamp>",
+    "expiresAt": "<timestamp>",
+    "blockedUntil": "<timestamp>"
+  }
+} 
+
+*/
+
 const app = express();
 const redis = new Redis(process.env.REDIS_URL || "redis://localhost:6379");
 
