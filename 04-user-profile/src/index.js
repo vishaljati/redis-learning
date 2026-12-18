@@ -30,6 +30,11 @@ app.get('/user/:id/hash', async (req, res) => {
   res.json(userProfile);
 });
 
+app.get('/user/:id/exists', async (req, res) => {
+  const exists = await redis.hexists(`user:${req.params.id}`, "name");
+  res.json({ exists });
+});
+
 app.listen(3000, () => {
   console.log('Server is running on port 3000');
 });
